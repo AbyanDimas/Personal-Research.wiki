@@ -2,13 +2,13 @@
 
 **OpenStack DevStack Lab**
 
-[[Overview and Architecture|OpenStack-DevStack-Overview]]
-[[Prerequisites and Environment Setup|OpenStack-DevStack-Prerequisites]]
-[[Installation and Configuration|OpenStack-DevStack-Installation]]
-[[Verification and Limitations|OpenStack-DevStack-Verification-and-Limitations]]
-[[References|OpenStack-DevStack-References]]
+<br>[[Overview and Architecture|OpenStack-DevStack-Overview]] </br>
+<br>[[Prerequisites and Environment Setup|OpenStack-DevStack-Prerequisites]] </br>
+<br>[[Installation and Configuration|OpenStack-DevStack-Installation]]</br>
+<br>[[Verification and Limitations|OpenStack-DevStack-Verification-and-Limitations]]</br>
+<br>[[References|OpenStack-DevStack-References]]</br>
 
 **Templates**
 
-[[Page Template|Page-Template]]
-[[Roadmap]]
+<br>[[Page Template|Page-Template]]</br>
+<br>[[Roadmap]]</br>
