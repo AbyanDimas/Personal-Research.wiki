@@ -1,19 +1,43 @@
-# Opentack Research Wiki
+# OpenStack Research Documentation
 
-This wiki collects lab notes, tutorials, and research write ups from hands on infrastructure experiments. Each topic is split into several pages so it stays easy to navigate and easy to extend later.
+This repository provides technical research and operational documentation for **OpenStack**, focused on private cloud architecture, multi-node lab implementation under strict hardware constraints (DevStack on dual 4GB RAM virtual machines), and modern OpenStack subsystems (covering releases **2025.1 Epoxy, 2025.2 Flamingo, and 2026.1 Gazpacho**).
 
-## Current topics
+---
 
-### OpenStack DevStack Lab
+## Documentation Index
 
-A two node DevStack deployment on deliberately low spec VMs, 4GB RAM and 60GB storage per node, documenting what breaks, why, and how to work around it.
+The research documentation is structured into modular sections covering system architecture, deployment, core cloud services, and operational troubleshooting:
 
-1. [[Overview and Architecture|OpenStack-DevStack-Overview]], why this setup, node layout, and the architecture diagram
-2. [[Prerequisites and Environment Setup|OpenStack-DevStack-Prerequisites]], swap, non root stack user, cloning DevStack
-3. [[Installation and Configuration|OpenStack-DevStack-Installation]], full local.conf for both nodes, run order
-4. [[Verification and Limitations|OpenStack-DevStack-Verification-and-Limitations]], post install checks, SSH behavior, known constraints
-5. [[References|OpenStack-DevStack-References]], official docs and sources cited throughout
+| Category | Module | Core Scope |
+|---|---|---|
+| **Overview** | [Architecture & Topology](Architecture-and-Topology) | Multi-node topology, control-plane vs compute role split, and AMQP/SQL RPC communication flow. |
+| **Overview** | [Environment & Setup](Environment-and-Setup) | Ubuntu 24.04 LTS preparation, 8GB swap sizing, stack user permissions, and dual `local.conf` specifications. |
+| **Overview** | [DevStack Practical Notes](DevStack-Lab-Notes) | Lessons learned from real-world homelab execution on constrained hardware. |
+| **Core Services** | [Keystone Architecture](Keystone-Identity) | Fernet token format, key rotation, system-scoped vs project-scoped RBAC, and service tokens. |
+| **Core Services** | [Nova & Placement API](Nova-and-Placement-Compute) | Instance boot workflow, scheduler filter and weigh algorithms, and Placement resource provider modeling. |
+| **Core Services** | [Neutron & OVN](Neutron-and-OVN-Networking) | Modern OVN software-defined networking, Geneve encapsulation, distributed routing, and single-NIC bridge topology. |
+| **Core Services** | [Glance & Cinder Storage](Glance-and-Cinder-Storage) | Disk image formats (RAW vs QCOW2), block storage lifecycle, and LVM loopback driver implementation. |
+| **Operations** | [Troubleshooting & Diagnostics](Troubleshooting-and-Diagnostics) | Out-Of-Memory prevention, AMQP heartbeat tuning, systemd user service management, and OVN database synchronization. |
+| **Operations** | [Kolla-Ansible (Multi-Node)](Kolla-Ansible-Multi-Node) | Containerized microservices deployment with Docker/Podman, HAProxy VIP, and Ansible automation. |
+| **Labs & Automation** | [Lab Automation Assets](Lab-Automation-Assets) | Ready-to-use DevStack bootstrap scripts, low-memory local.conf recipes, and operational configs. |
 
-## Adding new topics
+---
 
-Use the [[Page Template|Page-Template]] as a starting point for new tutorials or research write ups, and check the [[Roadmap]] for planned topics. Keep each new topic split into its own set of pages, overview, setup, execution, results and limitations, references, the same way the DevStack lab is structured, so the sidebar stays organized as more content gets added.
+## Recent OpenStack Releases (2025–2026)
+
+OpenStack maintains a six-month release cadence consisting of SLURP (Support Long Term Upgrade Release Process) and non-SLURP cycles:
+
+- **Epoxy (2025.1) & Flamingo (2025.2):** Full standardization of OVN as the default networking mechanism; enhanced system-scoped token enforcement for administrative APIs.
+- **Gazpacho (2026.1):** Optimized Placement API query latency for specialized hardware traits and reduced idle memory footprint across Python control-plane daemons.
+
+```mermaid
+flowchart LR
+    Keystone["Keystone<br/>Identity & Auth"] --> Nova["Nova API<br/>Compute Request"]
+    Nova --> Placement["Placement API<br/>Resource Allocation"]
+    Placement --> NovaCompute["Nova Compute<br/>Libvirt / KVM"]
+    Nova --> Neutron["Neutron / OVN<br/>Network & Ports"]
+    Nova --> Glance["Glance<br/>Image Registry"]
+    Nova --> Cinder["Cinder<br/>Block Storage"]
+```
+
+---

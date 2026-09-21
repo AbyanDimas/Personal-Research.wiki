@@ -1,14 +1,19 @@
 [[Home]]
 
-**OpenStack DevStack Lab**
+### Overview
+* [[Architecture & Topology|Architecture-and-Topology]]
+* [[Environment & Setup|Environment-and-Setup]]
+* [[DevStack Lab Notes|DevStack-Lab-Notes]]
 
-<br>[[Overview and Architecture|OpenStack-DevStack-Overview]] </br>
-<br>[[Prerequisites and Environment Setup|OpenStack-DevStack-Prerequisites]] </br>
-<br>[[Installation and Configuration|OpenStack-DevStack-Installation]]</br>
-<br>[[Verification and Limitations|OpenStack-DevStack-Verification-and-Limitations]]</br>
-<br>[[References|OpenStack-DevStack-References]]</br>
+### Core Services
+* [[Keystone (Identity)|Keystone-Identity]]
+* [[Nova & Placement (Compute)|Nova-and-Placement-Compute]]
+* [[Neutron & OVN (Networking)|Neutron-and-OVN-Networking]]
+* [[Glance & Cinder (Storage)|Glance-and-Cinder-Storage]]
 
-**Templates**
+### Operations
+* [[Troubleshooting & Diagnostics|Troubleshooting-and-Diagnostics]]
+* [[Kolla-Ansible (Multi-Node)|Kolla-Ansible-Multi-Node]]
 
-<br>[[Page Template|Page-Template]]</br>
-<br>[[Roadmap]]</br>
+### Labs & Automation
+* [[Lab Scripts & Configs|Lab-Automation-Assets]]
