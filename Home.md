@@ -6,22 +6,22 @@ Just a place for my personal study notes, commands, and random technical experim
 
 ### Monitoring & Processes
 
-- [Monitoring System](/docs/linux/monitoring/) - CPU, RAM, disk, network traffic, and CloudWatch vs OS metrics
-- [Managing System Processes](/docs/linux/processes/) - ps, journalctl, dmesg, kill/killall, and systemd units
+- [Monitoring System](Linux-Monitoring-System) - CPU, RAM, disk, network traffic, and CloudWatch vs OS metrics
+- [Managing System Processes](Linux-Managing-Processes) - ps, journalctl, dmesg, kill/killall, and systemd units
 
 ### Users, Permissions & Links
 
-- [Working with Users and Groups](/docs/linux/users-and-groups/) - /etc/passwd, sudo best practices, useradd, groupadd, and EC2 SSH access
-- [Object Permissions & Symlinks](/docs/linux/permissions-and-links/) - numeric chmod notation, chown, and symbolic links
+- [Working with Users and Groups](Linux-Users-and-Groups) - /etc/passwd, sudo best practices, useradd, groupadd, and EC2 SSH access
+- [Object Permissions & Symlinks](Linux-Permissions-and-Symlinks) - numeric chmod notation, chown, and symbolic links
 
 ### Security
 
-- [Hardening Your Server](/docs/linux/hardening/) - patching, nmap port checks, Security Groups, AppArmor/SELinux, and auditd
-- [Data Encryption](/docs/linux/encryption/) - AWS EBS/KMS encryption, LUKS cryptsetup, and GPG
+- [Hardening Your Server](Linux-Server-Hardening) - patching, nmap port checks, Security Groups, AppArmor/SELinux, and auditd
+- [Data Encryption](Linux-Data-Encryption) - AWS EBS/KMS encryption, LUKS cryptsetup, and GPG
 
 ### Labs
 
-- [Linux Lab Scripts](/labs/linux/) - bash scripts for health checks, user/group setup, and hardening audits
+- [Linux Lab Scripts](Linux-Lab-Scripts) - bash scripts for health checks, user/group setup, and hardening audits
 
 ## OpenStack
 

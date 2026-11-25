@@ -19,7 +19,7 @@ labs/
 └── README.md              # Quickstart guide for provisioning laboratory nodes
 ```
 
-For Linux lab scripts and usage examples, see [Linux Lab Scripts](/labs/linux/).
+For Linux lab scripts and usage examples, see [Linux Lab Scripts](Linux-Lab-Scripts).
 
 ---
 
